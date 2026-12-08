@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ホーチミン旅のしおり</title>
+<meta name="apple-mobile-web-app-title" content="ホーチミン旅のしおり">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-512.png">
+<style>
+body{margin:0;font-family:-apple-system,"Hiragino Sans",sans-serif;background:#f6f3ee;color:#1f2a24;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center}
+main{padding:32px 24px;max-width:360px}
+img{width:120px;height:120px;border-radius:26px;box-shadow:0 6px 20px rgba(0,0,0,.12)}
+h1{font-size:22px;margin:24px 0 12px}
+p{font-size:15px;line-height:1.8;margin:0 0 24px;color:#4a554f}
+a{display:inline-block;background:#155c45;color:#fff;text-decoration:none;padding:14px 28px;border-radius:999px;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<img src="apple-touch-icon.png" alt="ベトナム国旗のアイコン">
+<h1>ホーチミン旅のしおり</h1>
+<p id="msg">下の共有ボタンから<br>「ホーム画面に追加」を押してください</p>
+<a id="go" href="#">しおりを開く</a>
+</main>
+<script>
+/* 行き先はURLの#のあとにだけ入れる（このページには書かない） */
+(function(){
+  var m=location.hash.match(/s=([A-Za-z0-9_-]+)/),id=m&&m[1];
+  try{if(id)localStorage.setItem('shiori-id',id);else id=localStorage.getItem('shiori-id');}catch(e){}
+  var go=document.getElementById('go');
+  if(!id){document.getElementById('msg').textContent='このページは、送られてきたURLから開いてください。';go.style.display='none';return;}
+  var url='https://script.google.com/a/~/macros/s/'+id+'/exec';
+  go.href=url;
+  if(window.navigator.standalone||matchMedia('(display-mode: standalone)').matches)location.replace(url);
+})();
+</script>
+</body>
+</html>
