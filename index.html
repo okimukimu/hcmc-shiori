@@ -15,15 +15,17 @@ main{padding:32px 24px;max-width:360px}
 img{width:120px;height:120px;border-radius:26px;box-shadow:0 6px 20px rgba(0,0,0,.12)}
 h1{font-size:22px;margin:24px 0 12px}
 p{font-size:15px;line-height:1.8;margin:0 0 24px;color:#4a554f}
-a{display:inline-block;background:#155c45;color:#fff;text-decoration:none;padding:14px 28px;border-radius:999px;font-weight:700}
+.note{font-size:13px;color:#7a847e}
+a.sub{display:inline-block;color:#155c45;font-size:14px;text-decoration:underline}
 </style>
 </head>
 <body>
 <main>
 <img src="apple-touch-icon.png" alt="ベトナム国旗のアイコン">
 <h1>ホーチミン旅のしおり</h1>
-<p id="msg">下の共有ボタンから<br>「ホーム画面に追加」を押してください</p>
-<a id="go" href="#">しおりを開く</a>
+<p id="msg">このページのまま<br>共有ボタン →「ホーム画面に追加」<br>を押してください</p>
+<p class="note">ホームのアイコンから開くと<br>しおりに切り替わります</p>
+<a id="go" class="sub" href="#">追加せずにしおりを開く</a>
 </main>
 <script>
 /* 行き先はURLの#のあとにだけ入れる（このページには書かない） */
@@ -34,7 +36,7 @@ a{display:inline-block;background:#155c45;color:#fff;text-decoration:none;paddin
   if(!id){document.getElementById('msg').textContent='このページは、送られてきたURLから開いてください。';go.style.display='none';return;}
   var url='https://script.google.com/a/~/macros/s/'+id+'/exec';
   go.href=url;
-  if(window.navigator.standalone||matchMedia('(display-mode: standalone)').matches)location.replace(url);
+  if(window.navigator.standalone===true)location.replace(url);
 })();
 </script>
 </body>
