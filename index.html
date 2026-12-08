@@ -18,6 +18,11 @@ p{font-size:15px;line-height:1.8;margin:0 0 24px;color:#4a554f}
 .note{font-size:13px;color:#7a847e}
 a.sub{display:inline-block;color:#155c45;font-size:14px;text-decoration:underline}
 </style>
+<script>
+/* ホームのアイコンから開いたときは、画面を出さずにすぐしおりへ */
+(function(){var m=location.hash.match(/s=([A-Za-z0-9_-]+)/),id=m&&m[1];try{if(id)localStorage.setItem('shiori-id',id);else id=localStorage.getItem('shiori-id');}catch(e){}
+if(id&&window.navigator.standalone===true){document.documentElement.style.background='#14102a';document.write('<style>body{display:none}</style>');location.replace('https://script.google.com/a/~/macros/s/'+id+'/exec');}})();
+</script>
 </head>
 <body>
 <main>
@@ -36,7 +41,6 @@ a.sub{display:inline-block;color:#155c45;font-size:14px;text-decoration:underlin
   if(!id){document.getElementById('msg').textContent='このページは、送られてきたURLから開いてください。';go.style.display='none';return;}
   var url='https://script.google.com/a/~/macros/s/'+id+'/exec';
   go.href=url;
-  if(window.navigator.standalone===true)location.replace(url);
 })();
 </script>
 </body>
